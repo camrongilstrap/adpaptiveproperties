@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptive Properties · Historic Preservation & Adaptive Reuse · Carolinas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brick:      #B5522B;
+    --brick-deep: #8C3D1E;
+    --brick-mid:  #C86035;
+    --brand:      #b3663d;
+    --amber:      #C8902A;
+    --amber-light:#D9A84A;
+    --forest:     #4A5C3F;
+    --cream:      #F5EBD8;
+    --cream-warm: #EDE0C8;
+    --parchment:  #F8F2E6;
+    --stone:      #C8B89A;
+    --ink:        #2A1F18;
+    --ink-mid:    #3D2D22;
+    --fog:        #8A7D72;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--parchment); color: var(--ink); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3.5rem; height: 76px;
+    background: rgba(248,242,230,0.97); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(179,102,61,0.15);
+    transition: all 0.3s;
+  }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo svg { height: 28px; width: auto; }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.66rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fog); transition: color 0.2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--brand); transition: width 0.25s; }
+  .nav-links a:hover { color: var(--brand); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { padding: 0.45rem 1.3rem !important; border: 1px solid var(--brand) !important; color: var(--brand) !important; }
+  .nav-cta:hover { background: var(--brand) !important; color: var(--cream) !important; }
+  .nav-cta::after { display: none !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 1px; background: var(--ink); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--brand);
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.03) 28px, rgba(0,0,0,0.03) 29px),
+      repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(0,0,0,0.02) 28px, rgba(0,0,0,0.02) 29px);
+    opacity: 0.6;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(140,61,30,0.45) 0%, rgba(179,102,61,0.1) 60%, transparent 100%); }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto; padding: 10rem 4rem 6rem 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; width: 100%;
+  }
+  .hero-eyebrow { font-size: 0.6rem; font-weight: 200; letter-spacing: 0.38em; text-transform: uppercase; color: rgba(245,235,216,0.7); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 2.5rem; height: 1px; background: rgba(245,235,216,0.5); }
+  .hero-logo-wrap { margin-bottom: 2rem; }
+  .hero-logo-wrap svg { height: 60px; width: auto; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 300; font-style: italic; color: rgba(245,235,216,0.88); line-height: 1.5; margin-bottom: 3rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-cream { display: inline-block; padding: 0.9rem 2.25rem; background: var(--cream); color: var(--brick-deep); text-decoration: none; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.2s; }
+  .btn-cream:hover { background: var(--parchment); transform: translateY(-1px); }
+  .btn-outline-cream { display: inline-block; padding: 0.9rem 2.25rem; border: 1px solid rgba(245,235,216,0.4); color: var(--cream); text-decoration: none; font-size: 0.66rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.2s; }
+  .btn-outline-cream:hover { border-color: var(--cream); background: rgba(245,235,216,0.1); }
+  .hero-right { display: flex; flex-direction: column; gap: 2px; }
+  .hero-stat-card { background: rgba(0,0,0,0.15); padding: 2rem 2.5rem; border-left: 2px solid rgba(245,235,216,0.2); transition: background 0.2s; }
+  .hero-stat-card:hover { background: rgba(0,0,0,0.25); }
+  .hsc-label { font-size: 0.56rem; font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,235,216,0.55); margin-bottom: 0.5rem; }
+  .hsc-value { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--cream); line-height: 1; }
+  .hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+  .hero-scroll span { font-size: 0.52rem; font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,235,216,0.45); }
+  .scroll-line { width: 1px; height: 3rem; background: linear-gradient(to bottom, rgba(245,235,216,0.4), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; }
+  .section-inner { max-width: 1280px; margin: 0 auto; padding: 7rem 4rem; }
+  .section-tag { font-size: 0.58rem; font-weight: 300; letter-spacing: 0.35em; text-transform: uppercase; color: var(--brand); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1.25rem; }
+  .section-tag::before { content: ''; width: 2rem; height: 1px; background: var(--brand); }
+  .section-tag.light { color: var(--amber-light); }
+  .section-tag.light::before { background: var(--amber-light); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 300; line-height: 1.1; color: var(--ink); }
+  .section-title.light { color: var(--cream); }
+  .brick-rule { width: 3rem; height: 2px; background: var(--brand); margin: 2rem 0; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--parchment); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start; margin-top: 4.5rem; }
+  .about-body { font-size: 0.97rem; font-weight: 300; line-height: 1.9; color: var(--fog); }
+  .about-body p + p { margin-top: 1.3rem; }
+  .about-body strong { color: var(--ink); font-weight: 400; }
+  .cg-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; font-style: italic; color: var(--brand); line-height: 1.6; margin-top: 3rem; padding: 2rem 2.25rem; border-left: 2px solid var(--brand); background: rgba(179,102,61,0.04); }
+  .value-list { display: flex; flex-direction: column; gap: 0; }
+  .value-item { padding: 1.75rem 0; border-top: 1px solid rgba(179,102,61,0.12); display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
+  .value-item:last-child { border-bottom: 1px solid rgba(179,102,61,0.12); }
+  .value-icon { width: 36px; height: 36px; border: 1px solid rgba(179,102,61,0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .value-icon svg { width: 16px; height: 16px; stroke: var(--brand); fill: none; stroke-width: 1.5; }
+  .value-title { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.35rem; }
+  .value-body { font-size: 0.86rem; font-weight: 300; line-height: 1.75; color: var(--fog); }
+
+  /* ── TEAM ── */
+  #team { background: var(--forest); }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .team-card { background: rgba(0,0,0,0.15); padding: 3rem 2.5rem; transition: background 0.25s; position: relative; }
+  .team-card:hover { background: rgba(0,0,0,0.25); }
+  .team-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .team-card:hover::before { transform: scaleX(1); }
+  .team-initial { width: 56px; height: 56px; border: 1px solid rgba(245,235,216,0.2); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--amber-light); margin-bottom: 1.75rem; }
+  .team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--cream); margin-bottom: 0.3rem; }
+  .team-role { font-size: 0.6rem; font-weight: 200; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber-light); margin-bottom: 1.4rem; opacity: 0.85; }
+  .team-bio { font-size: 0.87rem; font-weight: 300; line-height: 1.8; color: rgba(245,235,216,0.6); margin-bottom: 1.5rem; }
+  .team-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ttag { font-size: 0.54rem; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-light); border: 1px solid rgba(217,168,74,0.2); padding: 0.2rem 0.55rem; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream-warm); }
+  .services-intro { max-width: 600px; margin-bottom: 4.5rem; }
+  .services-intro p { font-size: 0.97rem; font-weight: 300; line-height: 1.9; color: var(--fog); margin-top: 1.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .svc-card { background: var(--parchment); padding: 3rem 2.5rem; position: relative; transition: background 0.2s; overflow: hidden; }
+  .svc-card:hover { background: var(--cream); }
+  .svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+  .svc-card:hover::after { transform: scaleX(1); }
+  .svc-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: rgba(179,102,61,0.07); line-height: 1; position: absolute; top: 1rem; right: 1.5rem; }
+  .svc-icon { width: 44px; height: 44px; border: 1px solid rgba(179,102,61,0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+  .svc-icon svg { width: 20px; height: 20px; stroke: var(--brand); fill: none; stroke-width: 1.5; }
+  .svc-title { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); margin-bottom: 1rem; }
+  .svc-body { font-size: 0.87rem; font-weight: 300; line-height: 1.82; color: var(--fog); margin-bottom: 1.5rem; }
+  .svc-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .svc-bullets li { font-size: 0.8rem; font-weight: 300; color: var(--fog); padding-left: 1.25rem; position: relative; }
+  .svc-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--amber); font-size: 0.7rem; }
+  .htc-band { margin-top: 5rem; padding: 3rem 3.5rem; background: var(--brand); color: var(--cream); display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; }
+  .htc-band-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1.2; margin-bottom: 0.5rem; }
+  .htc-band-sub { font-size: 0.62rem; font-weight: 200; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(245,235,216,0.65); }
+  .htc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .htc-stat-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--cream); line-height: 1; }
+  .htc-stat-label { font-size: 0.58rem; font-weight: 200; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,235,216,0.6); margin-top: 0.3rem; }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--ink); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .proj-card { position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer; }
+  .proj-bg { position: absolute; inset: 0; transition: transform 0.5s ease; }
+  .proj-card:hover .proj-bg { transform: scale(1.04); }
+  .proj-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .proj-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(42,31,24,0.96) 0%, rgba(42,31,24,0.3) 50%, transparent 100%); }
+  .proj-info { position: relative; z-index: 2; padding: 2rem; }
+  .proj-type { font-size: 0.54rem; font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber-light); margin-bottom: 0.4rem; opacity: 0.85; }
+  .proj-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--cream); margin-bottom: 0.25rem; }
+  .proj-loc { font-size: 0.72rem; font-weight: 300; color: rgba(245,235,216,0.5); }
+  .proj-tag { display: inline-block; font-size: 0.52rem; font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.6rem; border: 1px solid rgba(217,168,74,0.3); color: var(--amber-light); margin-top: 0.75rem; }
+  .portfolio-cta { margin-top: 3rem; text-align: center; padding: 2.5rem; border: 1px solid rgba(245,235,216,0.1); }
+  .portfolio-cta p { font-size: 0.88rem; font-weight: 300; color: rgba(245,235,216,0.5); margin-bottom: 1.25rem; line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--parchment); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; margin-top: 4.5rem; align-items: start; }
+  .contact-left p { font-size: 0.97rem; font-weight: 300; line-height: 1.9; color: var(--fog); margin-top: 1.5rem; margin-bottom: 3rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .ci { display: flex; flex-direction: column; gap: 0.2rem; }
+  .ci-label { font-size: 0.54rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brand); }
+  .ci-value { font-size: 0.97rem; font-weight: 300; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+  .ci-value:hover { color: var(--brand); }
+  .contact-creds { margin-top: 2.5rem; padding: 1.75rem; border: 1px solid rgba(179,102,61,0.15); }
+  .cc-title { font-size: 0.54rem; font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase; color: var(--fog); margin-bottom: 1rem; }
+  .cc-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .cc-tag { font-size: 0.6rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); border: 1px solid rgba(179,102,61,0.25); padding: 0.3rem 0.8rem; }
+  .contact-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 300; font-style: italic; color: var(--fog); margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(179,102,61,0.1); line-height: 1.7; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.56rem; font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase; color: var(--fog); }
+  .form-group input, .form-group textarea, .form-group select { background: var(--cream); border: 1px solid rgba(179,102,61,0.15); color: var(--ink); padding: 0.9rem 1.1rem; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 300; outline: none; transition: border-color 0.2s; width: 100%; -webkit-appearance: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--brand); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(138,125,114,0.45); }
+  .form-group select option { background: var(--cream); color: var(--ink); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-submit { margin-top: 0.5rem; padding: 1rem 2rem; background: var(--brand); color: var(--cream); border: none; font-family: 'Outfit', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; width: 100%; }
+  .form-submit:hover { background: var(--brick-deep); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--ink); border-top: 1px solid rgba(179,102,61,0.15); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-left { display: flex; align-items: center; gap: 1.25rem; }
+  .footer-logo svg { height: 22px; width: auto; }
+  .footer-copy { font-size: 0.65rem; font-weight: 300; letter-spacing: 0.06em; color: rgba(245,235,216,0.35); }
+  .footer-right { font-size: 0.58rem; font-weight: 200; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,235,216,0.25); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+  .stagger-5 { transition-delay: 0.5s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 960px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; gap: 3rem; padding: 9rem 2rem 4rem; }
+    .hero-right { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .team-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .section-inner { padding: 5rem 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .htc-band { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem; }
+  }
+  @media (max-width: 600px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .htc-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <svg viewBox="0 0 306 113" xmlns="http://www.w3.org/2000/svg"><path class="cls-1" d="M115.91,17.43c-.6-.56-1.47-.84-2.59-.84-.29,0-.75.05-1.45.17-3.93.9-9.23,4.03-15.75,9.29-6.49,5.23-14.01,12.38-22.37,21.26-8.41,8.99-16.15,15.59-22.99,19.64-6.81,4.02-12.67,6.06-17.43,6.06-3.15,0-5.66-.83-7.44-2.47-1.79-1.64-2.66-3.63-2.66-6.07,0-2.25.76-4.53,2.27-6.8,1.52-2.27,3.73-4.17,6.57-5.65,5.45-2.87,12.07-2.82,19.34.04,1.66.55,2.84.22,3.74-.72.61-.65.92-1.44.92-2.35,0-.74-.25-1.43-.74-2.04-.48-.6-1.19-1.05-2.13-1.35-3.85-1.15-8.54-.9-13.6.51-2.93.82-5.73,1.96-8.32,3.39-3.61,2.02-6.39,4.38-8.25,7.02-1.89,2.66-2.85,5.45-2.85,8.26,0,3.54,1.45,6.63,4.29,9.18,2.82,2.52,6.77,4.02,11.72,4.44.49.06,1.2.08,2.09.08,6.21,0,12.71-2.43,19.31-7.24,6.56-4.77,13.83-12.21,21.63-22.1l.56-.69c1.97-.93,3.8-1.4,5.41-1.4.64,0,1.29.08,1.96.22-2.28,3.69-3.99,6.99-5.09,9.79-1.17,2.98-1.77,6.53-1.77,10.55,0,2.45.34,5.01,1,7.63.67,2.65,1.62,4.72,2.83,6.15.99,1.04,2.09,1.57,3.27,1.57,1.07,0,2.01-.36,2.81-1.07.82-.72,1.23-1.64,1.23-2.73,0-1.24-.61-2.44-1.8-3.57-.38-.39-1.01-.91-1.86-1.54-1.27-.97-2.27-1.89-2.98-2.75-.67-.81-1.14-1.98-1.38-3.46-.05-.28-.07-.7-.07-1.25,0-2,.57-4.13,1.71-6.33,1.16-2.25,3.07-5.32,5.66-9.1,1.1-1.57,2.21-3.24,3.31-4.96.75-1.13,2.71-4.2,5.82-9.12,2.61-4.12,4.61-7.21,5.96-9.18,1.34-1.95,2.61-3.54,3.79-4.72.22-.22.84-.21,1.51-.06.4.08.77.13,1.12.13,1.43,0,2.56-.36,3.36-1.07.82-.73,1.23-1.59,1.23-2.58,0-.87-.3-1.6-.9-2.17ZM88.44,45.33c-1.23-.41-2.48-.61-3.72-.61-.7,0-1.4.06-2.09.17,11.7-14.42,19.44-21.72,22.99-21.72.21,0,.39.02.54.07-7.02,7.22-12.71,14.23-16.91,20.84l-.81,1.25Z"/>
+  <path class="cls-1" d="M284.96,60.9c-.56-.57-1.4-.86-2.47-.86-.39,0-.71.03-.94.09-1.73.26-3.49.96-5.22,2.07-1.71,1.1-3.79,2.63-6.17,4.55-2.32,1.84-4.16,3.18-5.65,4.09-2.96,1.81-5.47,1.82-7.48-.56-.66-.8-.99-1.8-.99-2.98,0-1.34.37-2.8,1.09-4.35.75-1.59,1.71-3.06,2.88-4.36,1.43-1.64,2.9-3.02,4.36-4.09,1.39-1.03,2.6-1.55,3.59-1.55.46,0,.9.17,1.3.48.52.53.79,1.2.79,2,0,.99-.37,2-1.09,3.01-.74,1.03-1.9,1.91-3.45,2.63-1.58.72-3.55,1.09-5.88,1.09-.86,0-1.54.23-2.03.68-.5.46-.75,1.06-.75,1.79s.29,1.45.85,2.04c.57.59,1.32.89,2.24.89.55,0,.98-.07,1.25-.18,1.97-.63,3.84-1.7,5.55-3.16,1.7-1.45,3.07-3.05,4.08-4.76,1.03-1.73,1.56-3.3,1.56-4.66,0-1.08-.34-1.95-1.02-2.57-.89-.82-2.14-1.23-3.72-1.23-2,0-4.31.75-6.85,2.23-2.53,1.48-4.76,3.39-6.65,5.64-.93,1.07-1.76,2.19-2.48,3.34l-.03.05c-1.74,2.03-3.46,3.56-5.1,4.53-1.62.94-3.09,1.42-4.35,1.42-1.49,0-2.67-.53-3.6-1.61l1.54-1.87c1.73-1.9,3-3.46,3.88-4.74,1.21-1.57,2.07-2.72,2.48-3.33.37-.54.71-1.09,1.05-1.76.18-.5.26-.88.26-1.2,0-.78-.34-1.45-1.01-2-.64-.51-1.42-.77-2.32-.77-1.03,0-1.92.4-2.66,1.2-2.47,2.89-4.33,5.53-5.52,7.83-1.21,2.33-1.82,4.35-1.82,6,0,.48.05.92.16,1.34-3.67,3.37-6.78,5.08-9.25,5.08-.98,0-1.83-.32-2.58-.97-.78-.7-1.16-1.5-1.16-2.46,0-1.19.54-2.46,1.61-3.76,1.45-1.67,3.72-3.76,6.93-6.38l2.62-2.15c1.21-1.16,1.8-2.23,1.8-3.27,0-.73-.27-1.32-.81-1.75-.51-.43-1.14-.64-1.89-.64-1.09,0-2.02.46-2.74,1.36-.61.72-1.73,2.31-3.25,4.6-2.06,2.99-3.48,5.03-4.19,6-5.25,5.47-9.25,8.24-11.9,8.24-.76,0-1.36-.24-1.85-.72-.38-.38-.56-.81-.56-1.3,0-1.01.61-2.24,1.81-3.64,1.25-1.46,3.03-3.26,5.42-5.49,2.14-1.98,3.45-3.3,3.92-3.93.59-.85.88-1.64.88-2.42s-.31-1.43-.89-1.91c-.56-.47-1.25-.71-2.05-.71-1.2,0-2.16.46-2.85,1.4-.95,1.38-2.62,3.95-4.73,7.25-.42.68-.79,1.28-1.1,1.81-.31.52-.59.96-.85,1.32l-.35.54c-2.34,2.42-4.5,4.29-6.43,5.56-3.42,2.27-6.01,2.73-7.03,1.47-.41-.48-.6-1.05-.6-1.72,0-1.46.73-3.38,2.16-5.71,1.51-2.42,3.66-5.34,6.37-8.66l1.01-1.21c.49.08,1.17.2,1.97.36,1.74.32,3.01.48,3.87.48.48,0,.92-.16,1.28-.48.36-.34.55-.77.55-1.28,0-.56-.18-1.02-.54-1.37-.35-.35-.79-.54-1.29-.54-.85,0-1.79.08-2.87.24l-.65.1c1.95-2.02,4.37-4.18,7.2-6.45,1.5-1.18,2.52-2.03,2.87-2.39,1.14-1.14,1.72-2.26,1.72-3.34,0-.83-.29-1.51-.87-2.02-.56-.5-1.28-.76-2.14-.76-1.46,0-2.76.73-3.84,2.15-1.04,1.23-2.64,3.43-4.9,6.71-2.18,3.05-3.77,5.26-4.53,6.28l-1.59-.21c-1.46-.2-2.62-.31-3.45-.31-.5,0-.94.19-1.29.54-.36.35-.54.81-.54,1.37,0,.51.19.94.56,1.28.35.32.79.48,1.27.48.73,0,1.53-.1,2.38-.29.2-.04.38-.08.54-.11l-1.33,1.62c-2.65,3.18-4.86,6.07-6.54,8.54-2.29,2.45-4.71,4.56-7.19,6.26-2.73,1.87-5.25,3.16-7.45,3.81-.83.19-1.53.31-2.1.35,2.57-1.77,5.03-4.2,7.32-7.26,1.34-1.82,2.4-3.65,3.17-5.45.78-1.85,1.18-3.56,1.18-5.06,0-2.09-.73-3.69-2.17-4.73-.71-.53-1.58-.8-2.58-.8-2.45,0-5.62,1.47-9.63,4.47.31-.59.47-1.19.47-1.77,0-.76-.28-1.42-.82-1.96-.54-.55-1.2-.82-1.96-.82-1.04,0-2.03.5-2.94,1.48-.89.88-2.21,2.67-3.92,5.31-1.51,2.31-3.02,4.65-4.52,7.01-1.85,1.79-3.59,3.26-5.17,4.36-3.69,2.54-6.23,2.77-7.22,1.17-.22-.36-.33-.66-.33-.92,0-1.08.63-2.35,1.89-3.79,1.3-1.52,3.15-3.34,5.52-5.44.3-.31.88-.86,1.79-1.67.89-.82,1.55-1.52,1.93-2.07.65-.82.98-1.66.98-2.51,0-.77-.34-1.44-.98-1.96-.61-.49-1.32-.74-2.12-.74-1.14,0-2.09.48-2.7,1.33-.07.07-.18.2-.41.54-.2-.5-.52-.93-.95-1.26-.62-.56-1.52-.84-2.77-.84-1.85,0-4.08.65-6.64,1.93-2.51,1.28-4.99,3.05-7.38,5.28-1.56,1.45-2.95,2.92-4.16,4.4-2.72,2.92-5.21,5.13-7.41,6.58-3.42,2.27-6,2.72-7.03,1.48-.34-.43-.51-.94-.51-1.57,0-2.81,3.16-8.1,9.39-15.71,2.74-3.36,5.55-6.5,8.37-9.32,2.86-2.85,5.97-5.84,9.26-8.86l1.19-1.12c.94-.93,1.41-1.89,1.41-2.86,0-.87-.3-1.61-.9-2.2-.59-.6-1.33-.9-2.19-.9-1.26,0-2.42.67-3.46,2-.85,1.06-3.28,4.31-7.24,9.67-5.1,6.88-8.03,10.79-8.72,11.63-.49.65-1.24,1.56-2.32,2.83-.02-.96-.43-1.76-1.19-2.35-.62-.56-1.53-.83-2.77-.83-1.87,0-4.03.63-6.63,1.93-2.51,1.28-4.99,3.05-7.38,5.28-2.55,2.39-4.61,4.76-6.13,7.03-1.56,2.36-2.36,4.5-2.36,6.37,0,1.68.67,3.08,1.97,4.14.83.77,1.9,1.16,3.17,1.16,1.83,0,3.83-.75,6.09-2.29,1.59-1.08,3.19-2.46,4.77-4.11-.19.75-.28,1.46-.28,2.12,0,1.44.44,2.62,1.32,3.5.77.78,1.76,1.17,2.95,1.17,2.34,0,5.13-1.34,8.52-4.08,1.37-1.1,2.72-2.32,4.05-3.66-.17.68-.26,1.34-.26,1.97,0,1.67.67,3.07,1.99,4.17,2.2,1.78,5.28,1.43,8.83-.88,1.38-.89,2.78-2,4.18-3.31-.21.67-.31,1.31-.31,1.91,0,.96.31,1.78.92,2.46.83.89,1.87,1.34,3.11,1.34,2.29,0,5.05-1.29,8.45-3.96.27-.21.53-.42.8-.64-.64.95-1.19,1.74-1.63,2.31-3.71,5.02-7.78,10.33-12.1,15.78l-3.71,4.83c-.53.82-.79,1.55-.79,2.24,0,.83.3,1.51.88,2.02.56.51,1.25.76,2.05.76,1.28,0,2.34-.63,3.13-1.83.19-.22.64-.88,2.34-4.01,5.41-9.88,9.07-16.07,10.87-18.39l6.1-7.36c3.68-3.88,7.53-7.45,11.43-10.6,3.81-3.08,6.61-4.64,8.33-4.64.37,0,1.23,0,1.23,1.77,0,1.87-1.42,4.76-4.22,8.58-1.98,2.7-4.11,5.08-6.34,7.08-2.18,1.95-3.85,2.94-4.97,2.94-.53,0-.7-.24-.8-.49-.14-.32-.12-.6.08-.9.24-.37.7-.76,1.36-1.14.74-.42,1.19-.68,1.36-.79.98-.63,1.48-1.4,1.48-2.31,0-.67-.25-1.24-.75-1.71-1.01-.91-2.43-.94-3.55.18-1.8,1.79-2.67,3.47-2.67,5.14,0,.9.29,1.78.86,2.61,1.14,1.99,3.27,3,6.32,3,2.04,0,4.24-.41,6.53-1.21,3.13-1.06,6.29-2.68,9.39-4.81,1.1-.75,2.14-1.54,3.11-2.38-.34,1.07-.51,2.08-.51,3.03,0,1.55.5,2.83,1.48,3.81.77.78,1.76,1.17,2.94,1.17,2.31,0,5.18-1.37,8.52-4.08.95-.76,1.89-1.58,2.81-2.45-.4.98-.59,1.88-.59,2.73,0,.96.31,1.79.91,2.44.72.85,1.72,1.28,2.97,1.28,2.28,0,5.05-1.31,8.48-4,1.13-.88,2.24-1.84,3.32-2.87-.35,1-.52,1.9-.52,2.68,0,1.29.43,2.32,1.26,3.04.83.76,1.95,1.15,3.33,1.15,1.92,0,4.2-.76,6.77-2.27,2.4-1.4,4.86-3.25,7.31-5.5.28.34.58.63.87.84.98.69,2.16,1.04,3.52,1.04,2.01,0,4.23-.7,6.57-2.08,1.08-.63,2.12-1.39,3.12-2.27-.3,1.08-.45,2.13-.45,3.14,0,2.68,1.13,4.78,3.37,6.23,2.4,1.56,5.06,1.41,7.89-.05,1.42-.74,3.23-1.83,5.57-3.34.45-.34.84-.61,1.21-.84.43-.27.81-.51,1.1-.71,2.37-1.47,4.64-2.61,6.76-3.41,2.13-.82,4.45-1.23,6.89-1.23,1.17,0,2.13-.37,2.84-1.1.69-.72,1.04-1.55,1.04-2.47,0-.86-.29-1.58-.86-2.15ZM110.63,63.63c-1.73,2.19-3.49,4.04-5.21,5.49-1.66,1.38-3.07,2.08-4.2,2.08-.55,0-1.05-.24-1.51-.71-.55-.59-.82-1.38-.82-2.41,0-1.72.83-3.72,2.46-5.94,1.67-2.29,3.68-4.28,5.98-5.9,2.25-1.61,4.24-2.43,5.91-2.43.73,0,1.37.2,1.88.59.25.21.37.52.37.95,0,.84-.37,1.84-1.07,2.92-1.2,1.57-2.48,3.37-3.79,5.36ZM137.47,68.97c-1.55,1.37-2.93,2.07-4.11,2.07-.54,0-.98-.2-1.34-.6-.56-.69-.83-1.47-.83-2.36,0-1.07.33-2.26.97-3.55.66-1.33,1.59-2.7,2.77-4.06,1.68-2.05,3.66-3.84,5.9-5.32,2.18-1.46,3.98-2.2,5.34-2.2.55,0,.94.13,1.27.45.34.26.51.7.51,1.33,0,.45-.14,1.09-.43,1.91l-3.6,5.92c-2.61,2.76-4.78,4.92-6.45,6.41Z"/>
+  <path class="cls-1" d="M226.66,44.35c0,1.24-.43,2.48-1.27,3.67-.57.84-1.27,1.5-2.1,1.96-.84.46-1.65.69-2.48.69-.65,0-1.31-.18-1.97-.53-.98-.72-1.44-1.75-1.44-3.11s.4-2.54,1.2-3.67c.54-.82,1.25-1.5,2.07-1.99,1.6-.93,3.18-1,4.51-.1.98.67,1.48,1.71,1.48,3.08Z"/></svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-texture"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Historic Preservation · Carolinas & Southeast</div>
+      <div class="hero-logo-wrap">
+        <svg viewBox="0 0 306 113" xmlns="http://www.w3.org/2000/svg"><path class="cls-1" d="M115.91,17.43c-.6-.56-1.47-.84-2.59-.84-.29,0-.75.05-1.45.17-3.93.9-9.23,4.03-15.75,9.29-6.49,5.23-14.01,12.38-22.37,21.26-8.41,8.99-16.15,15.59-22.99,19.64-6.81,4.02-12.67,6.06-17.43,6.06-3.15,0-5.66-.83-7.44-2.47-1.79-1.64-2.66-3.63-2.66-6.07,0-2.25.76-4.53,2.27-6.8,1.52-2.27,3.73-4.17,6.57-5.65,5.45-2.87,12.07-2.82,19.34.04,1.66.55,2.84.22,3.74-.72.61-.65.92-1.44.92-2.35,0-.74-.25-1.43-.74-2.04-.48-.6-1.19-1.05-2.13-1.35-3.85-1.15-8.54-.9-13.6.51-2.93.82-5.73,1.96-8.32,3.39-3.61,2.02-6.39,4.38-8.25,7.02-1.89,2.66-2.85,5.45-2.85,8.26,0,3.54,1.45,6.63,4.29,9.18,2.82,2.52,6.77,4.02,11.72,4.44.49.06,1.2.08,2.09.08,6.21,0,12.71-2.43,19.31-7.24,6.56-4.77,13.83-12.21,21.63-22.1l.56-.69c1.97-.93,3.8-1.4,5.41-1.4.64,0,1.29.08,1.96.22-2.28,3.69-3.99,6.99-5.09,9.79-1.17,2.98-1.77,6.53-1.77,10.55,0,2.45.34,5.01,1,7.63.67,2.65,1.62,4.72,2.83,6.15.99,1.04,2.09,1.57,3.27,1.57,1.07,0,2.01-.36,2.81-1.07.82-.72,1.23-1.64,1.23-2.73,0-1.24-.61-2.44-1.8-3.57-.38-.39-1.01-.91-1.86-1.54-1.27-.97-2.27-1.89-2.98-2.75-.67-.81-1.14-1.98-1.38-3.46-.05-.28-.07-.7-.07-1.25,0-2,.57-4.13,1.71-6.33,1.16-2.25,3.07-5.32,5.66-9.1,1.1-1.57,2.21-3.24,3.31-4.96.75-1.13,2.71-4.2,5.82-9.12,2.61-4.12,4.61-7.21,5.96-9.18,1.34-1.95,2.61-3.54,3.79-4.72.22-.22.84-.21,1.51-.06.4.08.77.13,1.12.13,1.43,0,2.56-.36,3.36-1.07.82-.73,1.23-1.59,1.23-2.58,0-.87-.3-1.6-.9-2.17ZM88.44,45.33c-1.23-.41-2.48-.61-3.72-.61-.7,0-1.4.06-2.09.17,11.7-14.42,19.44-21.72,22.99-21.72.21,0,.39.02.54.07-7.02,7.22-12.71,14.23-16.91,20.84l-.81,1.25Z"/>
+  <path class="cls-1" d="M284.96,60.9c-.56-.57-1.4-.86-2.47-.86-.39,0-.71.03-.94.09-1.73.26-3.49.96-5.22,2.07-1.71,1.1-3.79,2.63-6.17,4.55-2.32,1.84-4.16,3.18-5.65,4.09-2.96,1.81-5.47,1.82-7.48-.56-.66-.8-.99-1.8-.99-2.98,0-1.34.37-2.8,1.09-4.35.75-1.59,1.71-3.06,2.88-4.36,1.43-1.64,2.9-3.02,4.36-4.09,1.39-1.03,2.6-1.55,3.59-1.55.46,0,.9.17,1.3.48.52.53.79,1.2.79,2,0,.99-.37,2-1.09,3.01-.74,1.03-1.9,1.91-3.45,2.63-1.58.72-3.55,1.09-5.88,1.09-.86,0-1.54.23-2.03.68-.5.46-.75,1.06-.75,1.79s.29,1.45.85,2.04c.57.59,1.32.89,2.24.89.55,0,.98-.07,1.25-.18,1.97-.63,3.84-1.7,5.55-3.16,1.7-1.45,3.07-3.05,4.08-4.76,1.03-1.73,1.56-3.3,1.56-4.66,0-1.08-.34-1.95-1.02-2.57-.89-.82-2.14-1.23-3.72-1.23-2,0-4.31.75-6.85,2.23-2.53,1.48-4.76,3.39-6.65,5.64-.93,1.07-1.76,2.19-2.48,3.34l-.03.05c-1.74,2.03-3.46,3.56-5.1,4.53-1.62.94-3.09,1.42-4.35,1.42-1.49,0-2.67-.53-3.6-1.61l1.54-1.87c1.73-1.9,3-3.46,3.88-4.74,1.21-1.57,2.07-2.72,2.48-3.33.37-.54.71-1.09,1.05-1.76.18-.5.26-.88.26-1.2,0-.78-.34-1.45-1.01-2-.64-.51-1.42-.77-2.32-.77-1.03,0-1.92.4-2.66,1.2-2.47,2.89-4.33,5.53-5.52,7.83-1.21,2.33-1.82,4.35-1.82,6,0,.48.05.92.16,1.34-3.67,3.37-6.78,5.08-9.25,5.08-.98,0-1.83-.32-2.58-.97-.78-.7-1.16-1.5-1.16-2.46,0-1.19.54-2.46,1.61-3.76,1.45-1.67,3.72-3.76,6.93-6.38l2.62-2.15c1.21-1.16,1.8-2.23,1.8-3.27,0-.73-.27-1.32-.81-1.75-.51-.43-1.14-.64-1.89-.64-1.09,0-2.02.46-2.74,1.36-.61.72-1.73,2.31-3.25,4.6-2.06,2.99-3.48,5.03-4.19,6-5.25,5.47-9.25,8.24-11.9,8.24-.76,0-1.36-.24-1.85-.72-.38-.38-.56-.81-.56-1.3,0-1.01.61-2.24,1.81-3.64,1.25-1.46,3.03-3.26,5.42-5.49,2.14-1.98,3.45-3.3,3.92-3.93.59-.85.88-1.64.88-2.42s-.31-1.43-.89-1.91c-.56-.47-1.25-.71-2.05-.71-1.2,0-2.16.46-2.85,1.4-.95,1.38-2.62,3.95-4.73,7.25-.42.68-.79,1.28-1.1,1.81-.31.52-.59.96-.85,1.32l-.35.54c-2.34,2.42-4.5,4.29-6.43,5.56-3.42,2.27-6.01,2.73-7.03,1.47-.41-.48-.6-1.05-.6-1.72,0-1.46.73-3.38,2.16-5.71,1.51-2.42,3.66-5.34,6.37-8.66l1.01-1.21c.49.08,1.17.2,1.97.36,1.74.32,3.01.48,3.87.48.48,0,.92-.16,1.28-.48.36-.34.55-.77.55-1.28,0-.56-.18-1.02-.54-1.37-.35-.35-.79-.54-1.29-.54-.85,0-1.79.08-2.87.24l-.65.1c1.95-2.02,4.37-4.18,7.2-6.45,1.5-1.18,2.52-2.03,2.87-2.39,1.14-1.14,1.72-2.26,1.72-3.34,0-.83-.29-1.51-.87-2.02-.56-.5-1.28-.76-2.14-.76-1.46,0-2.76.73-3.84,2.15-1.04,1.23-2.64,3.43-4.9,6.71-2.18,3.05-3.77,5.26-4.53,6.28l-1.59-.21c-1.46-.2-2.62-.31-3.45-.31-.5,0-.94.19-1.29.54-.36.35-.54.81-.54,1.37,0,.51.19.94.56,1.28.35.32.79.48,1.27.48.73,0,1.53-.1,2.38-.29.2-.04.38-.08.54-.11l-1.33,1.62c-2.65,3.18-4.86,6.07-6.54,8.54-2.29,2.45-4.71,4.56-7.19,6.26-2.73,1.87-5.25,3.16-7.45,3.81-.83.19-1.53.31-2.1.35,2.57-1.77,5.03-4.2,7.32-7.26,1.34-1.82,2.4-3.65,3.17-5.45.78-1.85,1.18-3.56,1.18-5.06,0-2.09-.73-3.69-2.17-4.73-.71-.53-1.58-.8-2.58-.8-2.45,0-5.62,1.47-9.63,4.47.31-.59.47-1.19.47-1.77,0-.76-.28-1.42-.82-1.96-.54-.55-1.2-.82-1.96-.82-1.04,0-2.03.5-2.94,1.48-.89.88-2.21,2.67-3.92,5.31-1.51,2.31-3.02,4.65-4.52,7.01-1.85,1.79-3.59,3.26-5.17,4.36-3.69,2.54-6.23,2.77-7.22,1.17-.22-.36-.33-.66-.33-.92,0-1.08.63-2.35,1.89-3.79,1.3-1.52,3.15-3.34,5.52-5.44.3-.31.88-.86,1.79-1.67.89-.82,1.55-1.52,1.93-2.07.65-.82.98-1.66.98-2.51,0-.77-.34-1.44-.98-1.96-.61-.49-1.32-.74-2.12-.74-1.14,0-2.09.48-2.7,1.33-.07.07-.18.2-.41.54-.2-.5-.52-.93-.95-1.26-.62-.56-1.52-.84-2.77-.84-1.85,0-4.08.65-6.64,1.93-2.51,1.28-4.99,3.05-7.38,5.28-1.56,1.45-2.95,2.92-4.16,4.4-2.72,2.92-5.21,5.13-7.41,6.58-3.42,2.27-6,2.72-7.03,1.48-.34-.43-.51-.94-.51-1.57,0-2.81,3.16-8.1,9.39-15.71,2.74-3.36,5.55-6.5,8.37-9.32,2.86-2.85,5.97-5.84,9.26-8.86l1.19-1.12c.94-.93,1.41-1.89,1.41-2.86,0-.87-.3-1.61-.9-2.2-.59-.6-1.33-.9-2.19-.9-1.26,0-2.42.67-3.46,2-.85,1.06-3.28,4.31-7.24,9.67-5.1,6.88-8.03,10.79-8.72,11.63-.49.65-1.24,1.56-2.32,2.83-.02-.96-.43-1.76-1.19-2.35-.62-.56-1.53-.83-2.77-.83-1.87,0-4.03.63-6.63,1.93-2.51,1.28-4.99,3.05-7.38,5.28-2.55,2.39-4.61,4.76-6.13,7.03-1.56,2.36-2.36,4.5-2.36,6.37,0,1.68.67,3.08,1.97,4.14.83.77,1.9,1.16,3.17,1.16,1.83,0,3.83-.75,6.09-2.29,1.59-1.08,3.19-2.46,4.77-4.11-.19.75-.28,1.46-.28,2.12,0,1.44.44,2.62,1.32,3.5.77.78,1.76,1.17,2.95,1.17,2.34,0,5.13-1.34,8.52-4.08,1.37-1.1,2.72-2.32,4.05-3.66-.17.68-.26,1.34-.26,1.97,0,1.67.67,3.07,1.99,4.17,2.2,1.78,5.28,1.43,8.83-.88,1.38-.89,2.78-2,4.18-3.31-.21.67-.31,1.31-.31,1.91,0,.96.31,1.78.92,2.46.83.89,1.87,1.34,3.11,1.34,2.29,0,5.05-1.29,8.45-3.96.27-.21.53-.42.8-.64-.64.95-1.19,1.74-1.63,2.31-3.71,5.02-7.78,10.33-12.1,15.78l-3.71,4.83c-.53.82-.79,1.55-.79,2.24,0,.83.3,1.51.88,2.02.56.51,1.25.76,2.05.76,1.28,0,2.34-.63,3.13-1.83.19-.22.64-.88,2.34-4.01,5.41-9.88,9.07-16.07,10.87-18.39l6.1-7.36c3.68-3.88,7.53-7.45,11.43-10.6,3.81-3.08,6.61-4.64,8.33-4.64.37,0,1.23,0,1.23,1.77,0,1.87-1.42,4.76-4.22,8.58-1.98,2.7-4.11,5.08-6.34,7.08-2.18,1.95-3.85,2.94-4.97,2.94-.53,0-.7-.24-.8-.49-.14-.32-.12-.6.08-.9.24-.37.7-.76,1.36-1.14.74-.42,1.19-.68,1.36-.79.98-.63,1.48-1.4,1.48-2.31,0-.67-.25-1.24-.75-1.71-1.01-.91-2.43-.94-3.55.18-1.8,1.79-2.67,3.47-2.67,5.14,0,.9.29,1.78.86,2.61,1.14,1.99,3.27,3,6.32,3,2.04,0,4.24-.41,6.53-1.21,3.13-1.06,6.29-2.68,9.39-4.81,1.1-.75,2.14-1.54,3.11-2.38-.34,1.07-.51,2.08-.51,3.03,0,1.55.5,2.83,1.48,3.81.77.78,1.76,1.17,2.94,1.17,2.31,0,5.18-1.37,8.52-4.08.95-.76,1.89-1.58,2.81-2.45-.4.98-.59,1.88-.59,2.73,0,.96.31,1.79.91,2.44.72.85,1.72,1.28,2.97,1.28,2.28,0,5.05-1.31,8.48-4,1.13-.88,2.24-1.84,3.32-2.87-.35,1-.52,1.9-.52,2.68,0,1.29.43,2.32,1.26,3.04.83.76,1.95,1.15,3.33,1.15,1.92,0,4.2-.76,6.77-2.27,2.4-1.4,4.86-3.25,7.31-5.5.28.34.58.63.87.84.98.69,2.16,1.04,3.52,1.04,2.01,0,4.23-.7,6.57-2.08,1.08-.63,2.12-1.39,3.12-2.27-.3,1.08-.45,2.13-.45,3.14,0,2.68,1.13,4.78,3.37,6.23,2.4,1.56,5.06,1.41,7.89-.05,1.42-.74,3.23-1.83,5.57-3.34.45-.34.84-.61,1.21-.84.43-.27.81-.51,1.1-.71,2.37-1.47,4.64-2.61,6.76-3.41,2.13-.82,4.45-1.23,6.89-1.23,1.17,0,2.13-.37,2.84-1.1.69-.72,1.04-1.55,1.04-2.47,0-.86-.29-1.58-.86-2.15ZM110.63,63.63c-1.73,2.19-3.49,4.04-5.21,5.49-1.66,1.38-3.07,2.08-4.2,2.08-.55,0-1.05-.24-1.51-.71-.55-.59-.82-1.38-.82-2.41,0-1.72.83-3.72,2.46-5.94,1.67-2.29,3.68-4.28,5.98-5.9,2.25-1.61,4.24-2.43,5.91-2.43.73,0,1.37.2,1.88.59.25.21.37.52.37.95,0,.84-.37,1.84-1.07,2.92-1.2,1.57-2.48,3.37-3.79,5.36ZM137.47,68.97c-1.55,1.37-2.93,2.07-4.11,2.07-.54,0-.98-.2-1.34-.6-.56-.69-.83-1.47-.83-2.36,0-1.07.33-2.26.97-3.55.66-1.33,1.59-2.7,2.77-4.06,1.68-2.05,3.66-3.84,5.9-5.32,2.18-1.46,3.98-2.2,5.34-2.2.55,0,.94.13,1.27.45.34.26.51.7.51,1.33,0,.45-.14,1.09-.43,1.91l-3.6,5.92c-2.61,2.76-4.78,4.92-6.45,6.41Z"/>
+  <path class="cls-1" d="M226.66,44.35c0,1.24-.43,2.48-1.27,3.67-.57.84-1.27,1.5-2.1,1.96-.84.46-1.65.69-2.48.69-.65,0-1.31-.18-1.97-.53-.98-.72-1.44-1.75-1.44-3.11s.4-2.54,1.2-3.67c.54-.82,1.25-1.5,2.07-1.99,1.6-.93,3.18-1,4.51-.1.98.67,1.48,1.71,1.48,3.08Z"/></svg>
+      </div>
+      <p class="hero-tagline">"Bridging time through<br>intentional building<br>and reconstruction."</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-cream">Our Services</a>
+        <a href="#portfolio" class="btn-outline-cream">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="hsc-label">Tax Credit Expertise</div>
+        <div class="hsc-value">Federal 20% HTC</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hsc-label">Combined Credit Potential</div>
+        <div class="hsc-value">Up to 65% Combined</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hsc-label">Geographic Focus</div>
+        <div class="hsc-value">Carolinas & Southeast</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hsc-label">Full Lifecycle Approach</div>
+        <div class="hsc-value">Investment → Development</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">About Adaptive Properties</div>
+    <h2 class="section-title">Revitalizing history<br>through the lens<br>of modernity.</h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-body fade-up">
+          <p>Adaptive Properties is a historic preservation development firm rooted in the Southeast's rich architectural heritage. We transform historical structures into vibrant, purposeful spaces — not just rebuilding buildings, but preserving the stories, connections, and community identity they represent.</p>
+          <p>Our expertise spans the full lifecycle of adaptive reuse: <strong>identifying investment opportunities, securing Historic Tax Credits, managing development, and delivering projects</strong> that honor the past while meeting the needs of today. We operate across the Carolinas and Southeast with deep SHPO relationships and fluency in the federal 20% HTC program and state credit stacks up to 65% combined.</p>
+          <p>We believe the <strong>transformative power of thoughtful preservation</strong> creates not just buildings, but beacons of cultural and community identity — spaces where people choose to live, work, and thrive.</p>
+        </div>
+        <blockquote class="cg-quote fade-up stagger-2">"Adaptive reuse and historic rehabilitation are like hearing the quiet whisper of the architectural language of the past, giving it a new voice for future generations." — Bill Zeburg</blockquote>
+      </div>
+      <div>
+        <div class="value-list">
+          <div class="value-item fade-up stagger-1">
+            <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><div class="value-title">Integrity</div><div class="value-body">Upholding honesty, transparency, and ethical standards in every project and partnership.</div></div>
+          </div>
+          <div class="value-item fade-up stagger-2">
+            <div class="value-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div><div class="value-title">Innovation</div><div class="value-body">Continuously seeking creative solutions that preserve the past while accommodating modern needs.</div></div>
+          </div>
+          <div class="value-item fade-up stagger-3">
+            <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="value-title">Sustainability</div><div class="value-body">Committing to environmental stewardship — the most sustainable building is the one already built.</div></div>
+          </div>
+          <div class="value-item fade-up stagger-4">
+            <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div><div class="value-title">Collaboration</div><div class="value-body">Partnering closely with communities, municipalities, and clients to create spaces that serve generations.</div></div>
+          </div>
+          <div class="value-item fade-up stagger-5">
+            <div class="value-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div><div class="value-title">Excellence</div><div class="value-body">Pursuing the highest quality in craftsmanship and service — every project a testament to dedication.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="section-tag light">Our Team</div>
+    <h2 class="section-title light">The principals.</h2>
+    <div class="brick-rule" style="background:var(--amber);"></div>
+    <div class="team-grid">
+      <div class="team-card fade-up stagger-1">
+        <div class="team-initial">CG</div>
+        <div class="team-name">Camron Gilstrap</div>
+        <div class="team-role">Principal · Managing Partner</div>
+        <p class="team-bio">Principal and managing partner of Adaptive Properties. Camron oversees deal sourcing, capital structure, HTC strategy, and development execution across historic preservation projects in the Carolinas and Southeast. He brings direct GC licensure and construction expertise — a practitioner's advantage on both sides of the capital stack.</p>
+        <div class="team-tags">
+          <span class="ttag">GC · NC · SC · VA</span>
+          <span class="ttag">RE Broker · SC · NC</span>
+          <span class="ttag">HTC Specialist</span>
+        </div>
+      </div>
+      <div class="team-card fade-up stagger-2">
+        <div class="team-initial">EG</div>
+        <div class="team-name">Elsie Gilstrap</div>
+        <div class="team-role">Partner · Real Estate Acquisitions</div>
+        <p class="team-bio">Partner and licensed broker in South Carolina and North Carolina. Elsie specializes in real estate acquisitions — sourcing, underwriting, and closing investment property transactions across the Carolinas with a precise, relationship-driven approach.</p>
+        <div class="team-tags">
+          <span class="ttag">RE Broker · SC · NC</span>
+          <span class="ttag">Investment Property</span>
+          <span class="ttag">Acquisitions</span>
+        </div>
+      </div>
+      <div class="team-card fade-up stagger-3">
+        <div class="team-initial">AP</div>
+        <div class="team-name">Advisory Partners</div>
+        <div class="team-role">Development & Preservation Network</div>
+        <p class="team-bio">Adaptive Properties operates with a curated network of SHPO consultants, preservation architects, historic tax credit advisors, and community development partners across the Carolinas and Southeast. Our relationships are built on completed projects — not introductions.</p>
+        <div class="team-tags">
+          <span class="ttag">SHPO Network</span>
+          <span class="ttag">HTC Advisors</span>
+          <span class="ttag">Carolinas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Our services.</h2>
+    <div class="services-intro">
+      <p class="fade-up">Adaptive Properties delivers a comprehensive suite of development and advisory services — from investment identification through delivered project. Every engagement is rooted in the same commitment: creating spaces that honor the past while embracing the future.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card fade-up stagger-1">
+        <div class="svc-num">01</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="svc-title">Development</div>
+        <p class="svc-body">Full-cycle historic preservation development — from initial site identification and feasibility through delivered certificate of occupancy. We manage the entire development process with HTC compliance at every phase.</p>
+        <ul class="svc-bullets"><li>Site identification and feasibility</li><li>Historic designation and SHPO engagement</li><li>Entitlement and permitting</li><li>Full project delivery</li></ul>
+      </div>
+      <div class="svc-card fade-up stagger-2">
+        <div class="svc-num">02</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="svc-title">Investment & Brokerage</div>
+        <p class="svc-body">Historic property investment advisory and brokerage for owners, investors, and tenants seeking to acquire or divest adaptive reuse and historic assets across the Southeast.</p>
+        <ul class="svc-bullets"><li>Historic property acquisition advisory</li><li>Investment underwriting and analysis</li><li>Seller representation and disposition</li><li>Opportunity zone property sourcing</li></ul>
+      </div>
+      <div class="svc-card fade-up stagger-3">
+        <div class="svc-num">03</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="svc-title">Historic Tax Credit Consulting</div>
+        <p class="svc-body">Expert navigation of the federal 20% Historic Tax Credit and state programs across NC and SC. We manage documentation, SHPO relationships, and Part 1/2/3 applications that protect credit eligibility throughout development.</p>
+        <ul class="svc-bullets"><li>Federal 20% HTC application management</li><li>State credit programs (NC/SC up to 65%)</li><li>Part 1 / 2 / 3 coordination</li><li>Tax credit equity placement advisory</li></ul>
+      </div>
+      <div class="svc-card fade-up stagger-1">
+        <div class="svc-num">04</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="svc-title">Construction Management</div>
+        <p class="svc-body">Owner's representative and construction management for historic preservation projects. We bridge the gap between developer intent and on-site execution — protecting HTC compliance, schedule, and budget throughout construction.</p>
+        <ul class="svc-bullets"><li>Owner's representative services</li><li>GC selection and oversight</li><li>HTC documentation during construction</li><li>Draw review and lender coordination</li></ul>
+      </div>
+      <div class="svc-card fade-up stagger-2">
+        <div class="svc-num">05</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="svc-title">Consulting</div>
+        <p class="svc-body">Strategic consulting for municipalities, property owners, and public entities seeking to understand and unlock the value of their historic assets. We advise on preservation strategy, tax credit feasibility, and community development potential.</p>
+        <ul class="svc-bullets"><li>Preservation feasibility studies</li><li>HTC eligibility assessment</li><li>Public-private partnership structuring</li><li>Community development advisory</li></ul>
+      </div>
+      <div class="svc-card fade-up stagger-3">
+        <div class="svc-num">06</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="svc-title">Management</div>
+        <p class="svc-body">Asset and property management for completed adaptive reuse projects. We manage stabilized historic properties with an operator's attention to both physical stewardship and financial performance.</p>
+        <ul class="svc-bullets"><li>Post-stabilization asset management</li><li>Historic property stewardship</li><li>Tenant and lease management</li><li>Ongoing preservation compliance</li></ul>
+      </div>
+    </div>
+    <div class="htc-band fade-up">
+      <div><div class="htc-band-title">Historic Tax Credit Expertise</div><div class="htc-band-sub">Federal & State · Carolinas Focus</div></div>
+      <div class="htc-stats">
+        <div class="htc-stat"><div class="htc-stat-val">20%</div><div class="htc-stat-label">Federal HTC · Qualified Rehab</div></div>
+        <div class="htc-stat"><div class="htc-stat-val">Up to 65%</div><div class="htc-stat-label">Combined NC / SC Credit Stack</div></div>
+        <div class="htc-stat"><div class="htc-stat-val">P1/2/3</div><div class="htc-stat-label">Full Application Management</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="section-tag light">Our Projects</div>
+    <h2 class="section-title light">Active pipeline.</h2>
+    <div class="portfolio-grid">
+      <div class="proj-card fade-up stagger-1">
+        <div class="proj-bg" style="background: linear-gradient(145deg, #3d2a1a, #5c3d28);"></div>
+        <div class="proj-placeholder"><svg width="90" height="90" viewBox="0 0 100 100" fill="none" style="opacity:0.08;stroke:#C8902A;stroke-width:0.7;"><rect x="8" y="28" width="84" height="62"/><rect x="18" y="8" width="64" height="25"/><line x1="8" y1="28" x2="92" y2="28"/><rect x="20" y="44" width="16" height="22"/><rect x="64" y="44" width="16" height="22"/><rect x="40" y="56" width="20" height="34"/></svg></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-info"><div class="proj-type">Historic Mill · HTC Development</div><div class="proj-name">Woodlawn Mill</div><div class="proj-loc">Greenville, SC</div><span class="proj-tag">Active Pipeline</span></div>
+      </div>
+      <div class="proj-card fade-up stagger-2">
+        <div class="proj-bg" style="background: linear-gradient(145deg, #2a1f18, #4a3528);"></div>
+        <div class="proj-placeholder"><svg width="90" height="90" viewBox="0 0 100 100" fill="none" style="opacity:0.08;stroke:#C8902A;stroke-width:0.7;"><rect x="5" y="22" width="90" height="68"/><rect x="15" y="5" width="70" height="22"/><line x1="5" y1="22" x2="95" y2="22"/><rect x="15" y="40" width="18" height="24"/><rect x="67" y="40" width="18" height="24"/><rect x="38" y="54" width="24" height="36"/><circle cx="50" cy="14" r="5"/></svg></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-info"><div class="proj-type">Historic Mill · Adaptive Reuse</div><div class="proj-name">Roseland Mill</div><div class="proj-loc">Carolinas</div><span class="proj-tag">Active Pipeline</span></div>
+      </div>
+      <div class="proj-card fade-up stagger-3">
+        <div class="proj-bg" style="background: linear-gradient(145deg, #331f10, #523218);"></div>
+        <div class="proj-placeholder"><svg width="90" height="90" viewBox="0 0 100 100" fill="none" style="opacity:0.08;stroke:#C8902A;stroke-width:0.7;"><rect x="10" y="25" width="80" height="65"/><rect x="20" y="8" width="60" height="22"/><line x1="10" y1="25" x2="90" y2="25"/><rect x="18" y="42" width="15" height="20"/><rect x="67" y="42" width="15" height="20"/><rect x="40" y="54" width="20" height="36"/></svg></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-info"><div class="proj-type">Cotton Mill · Historic Preservation</div><div class="proj-name">Dallas Cotton Mill</div><div class="proj-loc">Dallas, NC</div><span class="proj-tag">Active Pipeline</span></div>
+      </div>
+    </div>
+    <div class="portfolio-cta fade-up">
+      <p>Project details and investment materials available upon request. Adaptive Properties maintains an active development pipeline across mill and historic preservation projects in the Carolinas and Southeast.</p>
+      <a href="#contact" class="btn-cream" style="display:inline-block;">Request Project Information</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Start a conversation.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="fade-up">Whether you're a property owner, investor, public entity, or municipality — Adaptive Properties brings the expertise to evaluate, structure, and deliver historic preservation projects that create lasting community value across the Carolinas and Southeast.</p>
+        <div class="contact-details fade-up stagger-1">
+          <div class="ci"><div class="ci-label">Email</div><a href="mailto:camron@adaptive.properties" class="ci-value">camron@adaptive.properties</a></div>
+          <div class="ci"><div class="ci-label">Phone</div><a href="tel:8643605424" class="ci-value">(864) 360-5424</a></div>
+          <div class="ci"><div class="ci-label">Location</div><span class="ci-value">Greenville, SC · Carolinas & Southeast</span></div>
+          <div class="ci"><div class="ci-label">Website</div><a href="https://adaptive.properties" class="ci-value">adaptive.properties</a></div>
+        </div>
+        <div class="contact-creds fade-up stagger-2">
+          <div class="cc-title">Expertise & Licensure</div>
+          <div class="cc-tags">
+            <span class="cc-tag">HTC Specialist</span>
+            <span class="cc-tag">GC · NC · SC · VA</span>
+            <span class="cc-tag">RE Broker · SC · NC</span>
+            <span class="cc-tag">SHPO Relationships</span>
+          </div>
+        </div>
+        <div class="contact-quote fade-up stagger-3">"We believe in the transformative power of thoughtful preservation and adaptive reuse, creating not just buildings, but beacons of cultural and community identity."</div>
+      </div>
+      <div class="fade-up stagger-2">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Smith" required></div>
+            <div class="form-group"><label>Organization</label><input type="text" placeholder="City of Greenville"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@organization.com" required></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(555) 000-0000"></div>
+          <div class="form-group">
+            <label>Inquiry Type</label>
+            <select>
+              <option value="">Select inquiry type…</option>
+              <option>Development Partnership</option>
+              <option>Historic Tax Credit Consulting</option>
+              <option>Investment / Acquisition Advisory</option>
+              <option>Construction Management</option>
+              <option>Property Management</option>
+              <option>Public Sector / Municipal</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your property, project, or opportunity — location, historic designation, current use, and what you're hoping to achieve…" required></textarea></div>
+          <button type="submit" class="form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">
+      <svg viewBox="0 0 306 113" xmlns="http://www.w3.org/2000/svg"><path class="cls-1" d="M115.91,17.43c-.6-.56-1.47-.84-2.59-.84-.29,0-.75.05-1.45.17-3.93.9-9.23,4.03-15.75,9.29-6.49,5.23-14.01,12.38-22.37,21.26-8.41,8.99-16.15,15.59-22.99,19.64-6.81,4.02-12.67,6.06-17.43,6.06-3.15,0-5.66-.83-7.44-2.47-1.79-1.64-2.66-3.63-2.66-6.07,0-2.25.76-4.53,2.27-6.8,1.52-2.27,3.73-4.17,6.57-5.65,5.45-2.87,12.07-2.82,19.34.04,1.66.55,2.84.22,3.74-.72.61-.65.92-1.44.92-2.35,0-.74-.25-1.43-.74-2.04-.48-.6-1.19-1.05-2.13-1.35-3.85-1.15-8.54-.9-13.6.51-2.93.82-5.73,1.96-8.32,3.39-3.61,2.02-6.39,4.38-8.25,7.02-1.89,2.66-2.85,5.45-2.85,8.26,0,3.54,1.45,6.63,4.29,9.18,2.82,2.52,6.77,4.02,11.72,4.44.49.06,1.2.08,2.09.08,6.21,0,12.71-2.43,19.31-7.24,6.56-4.77,13.83-12.21,21.63-22.1l.56-.69c1.97-.93,3.8-1.4,5.41-1.4.64,0,1.29.08,1.96.22-2.28,3.69-3.99,6.99-5.09,9.79-1.17,2.98-1.77,6.53-1.77,10.55,0,2.45.34,5.01,1,7.63.67,2.65,1.62,4.72,2.83,6.15.99,1.04,2.09,1.57,3.27,1.57,1.07,0,2.01-.36,2.81-1.07.82-.72,1.23-1.64,1.23-2.73,0-1.24-.61-2.44-1.8-3.57-.38-.39-1.01-.91-1.86-1.54-1.27-.97-2.27-1.89-2.98-2.75-.67-.81-1.14-1.98-1.38-3.46-.05-.28-.07-.7-.07-1.25,0-2,.57-4.13,1.71-6.33,1.16-2.25,3.07-5.32,5.66-9.1,1.1-1.57,2.21-3.24,3.31-4.96.75-1.13,2.71-4.2,5.82-9.12,2.61-4.12,4.61-7.21,5.96-9.18,1.34-1.95,2.61-3.54,3.79-4.72.22-.22.84-.21,1.51-.06.4.08.77.13,1.12.13,1.43,0,2.56-.36,3.36-1.07.82-.73,1.23-1.59,1.23-2.58,0-.87-.3-1.6-.9-2.17ZM88.44,45.33c-1.23-.41-2.48-.61-3.72-.61-.7,0-1.4.06-2.09.17,11.7-14.42,19.44-21.72,22.99-21.72.21,0,.39.02.54.07-7.02,7.22-12.71,14.23-16.91,20.84l-.81,1.25Z"/>
+  <path class="cls-1" d="M284.96,60.9c-.56-.57-1.4-.86-2.47-.86-.39,0-.71.03-.94.09-1.73.26-3.49.96-5.22,2.07-1.71,1.1-3.79,2.63-6.17,4.55-2.32,1.84-4.16,3.18-5.65,4.09-2.96,1.81-5.47,1.82-7.48-.56-.66-.8-.99-1.8-.99-2.98,0-1.34.37-2.8,1.09-4.35.75-1.59,1.71-3.06,2.88-4.36,1.43-1.64,2.9-3.02,4.36-4.09,1.39-1.03,2.6-1.55,3.59-1.55.46,0,.9.17,1.3.48.52.53.79,1.2.79,2,0,.99-.37,2-1.09,3.01-.74,1.03-1.9,1.91-3.45,2.63-1.58.72-3.55,1.09-5.88,1.09-.86,0-1.54.23-2.03.68-.5.46-.75,1.06-.75,1.79s.29,1.45.85,2.04c.57.59,1.32.89,2.24.89.55,0,.98-.07,1.25-.18,1.97-.63,3.84-1.7,5.55-3.16,1.7-1.45,3.07-3.05,4.08-4.76,1.03-1.73,1.56-3.3,1.56-4.66,0-1.08-.34-1.95-1.02-2.57-.89-.82-2.14-1.23-3.72-1.23-2,0-4.31.75-6.85,2.23-2.53,1.48-4.76,3.39-6.65,5.64-.93,1.07-1.76,2.19-2.48,3.34l-.03.05c-1.74,2.03-3.46,3.56-5.1,4.53-1.62.94-3.09,1.42-4.35,1.42-1.49,0-2.67-.53-3.6-1.61l1.54-1.87c1.73-1.9,3-3.46,3.88-4.74,1.21-1.57,2.07-2.72,2.48-3.33.37-.54.71-1.09,1.05-1.76.18-.5.26-.88.26-1.2,0-.78-.34-1.45-1.01-2-.64-.51-1.42-.77-2.32-.77-1.03,0-1.92.4-2.66,1.2-2.47,2.89-4.33,5.53-5.52,7.83-1.21,2.33-1.82,4.35-1.82,6,0,.48.05.92.16,1.34-3.67,3.37-6.78,5.08-9.25,5.08-.98,0-1.83-.32-2.58-.97-.78-.7-1.16-1.5-1.16-2.46,0-1.19.54-2.46,1.61-3.76,1.45-1.67,3.72-3.76,6.93-6.38l2.62-2.15c1.21-1.16,1.8-2.23,1.8-3.27,0-.73-.27-1.32-.81-1.75-.51-.43-1.14-.64-1.89-.64-1.09,0-2.02.46-2.74,1.36-.61.72-1.73,2.31-3.25,4.6-2.06,2.99-3.48,5.03-4.19,6-5.25,5.47-9.25,8.24-11.9,8.24-.76,0-1.36-.24-1.85-.72-.38-.38-.56-.81-.56-1.3,0-1.01.61-2.24,1.81-3.64,1.25-1.46,3.03-3.26,5.42-5.49,2.14-1.98,3.45-3.3,3.92-3.93.59-.85.88-1.64.88-2.42s-.31-1.43-.89-1.91c-.56-.47-1.25-.71-2.05-.71-1.2,0-2.16.46-2.85,1.4-.95,1.38-2.62,3.95-4.73,7.25-.42.68-.79,1.28-1.1,1.81-.31.52-.59.96-.85,1.32l-.35.54c-2.34,2.42-4.5,4.29-6.43,5.56-3.42,2.27-6.01,2.73-7.03,1.47-.41-.48-.6-1.05-.6-1.72,0-1.46.73-3.38,2.16-5.71,1.51-2.42,3.66-5.34,6.37-8.66l1.01-1.21c.49.08,1.17.2,1.97.36,1.74.32,3.01.48,3.87.48.48,0,.92-.16,1.28-.48.36-.34.55-.77.55-1.28,0-.56-.18-1.02-.54-1.37-.35-.35-.79-.54-1.29-.54-.85,0-1.79.08-2.87.24l-.65.1c1.95-2.02,4.37-4.18,7.2-6.45,1.5-1.18,2.52-2.03,2.87-2.39,1.14-1.14,1.72-2.26,1.72-3.34,0-.83-.29-1.51-.87-2.02-.56-.5-1.28-.76-2.14-.76-1.46,0-2.76.73-3.84,2.15-1.04,1.23-2.64,3.43-4.9,6.71-2.18,3.05-3.77,5.26-4.53,6.28l-1.59-.21c-1.46-.2-2.62-.31-3.45-.31-.5,0-.94.19-1.29.54-.36.35-.54.81-.54,1.37,0,.51.19.94.56,1.28.35.32.79.48,1.27.48.73,0,1.53-.1,2.38-.29.2-.04.38-.08.54-.11l-1.33,1.62c-2.65,3.18-4.86,6.07-6.54,8.54-2.29,2.45-4.71,4.56-7.19,6.26-2.73,1.87-5.25,3.16-7.45,3.81-.83.19-1.53.31-2.1.35,2.57-1.77,5.03-4.2,7.32-7.26,1.34-1.82,2.4-3.65,3.17-5.45.78-1.85,1.18-3.56,1.18-5.06,0-2.09-.73-3.69-2.17-4.73-.71-.53-1.58-.8-2.58-.8-2.45,0-5.62,1.47-9.63,4.47.31-.59.47-1.19.47-1.77,0-.76-.28-1.42-.82-1.96-.54-.55-1.2-.82-1.96-.82-1.04,0-2.03.5-2.94,1.48-.89.88-2.21,2.67-3.92,5.31-1.51,2.31-3.02,4.65-4.52,7.01-1.85,1.79-3.59,3.26-5.17,4.36-3.69,2.54-6.23,2.77-7.22,1.17-.22-.36-.33-.66-.33-.92,0-1.08.63-2.35,1.89-3.79,1.3-1.52,3.15-3.34,5.52-5.44.3-.31.88-.86,1.79-1.67.89-.82,1.55-1.52,1.93-2.07.65-.82.98-1.66.98-2.51,0-.77-.34-1.44-.98-1.96-.61-.49-1.32-.74-2.12-.74-1.14,0-2.09.48-2.7,1.33-.07.07-.18.2-.41.54-.2-.5-.52-.93-.95-1.26-.62-.56-1.52-.84-2.77-.84-1.85,0-4.08.65-6.64,1.93-2.51,1.28-4.99,3.05-7.38,5.28-1.56,1.45-2.95,2.92-4.16,4.4-2.72,2.92-5.21,5.13-7.41,6.58-3.42,2.27-6,2.72-7.03,1.48-.34-.43-.51-.94-.51-1.57,0-2.81,3.16-8.1,9.39-15.71,2.74-3.36,5.55-6.5,8.37-9.32,2.86-2.85,5.97-5.84,9.26-8.86l1.19-1.12c.94-.93,1.41-1.89,1.41-2.86,0-.87-.3-1.61-.9-2.2-.59-.6-1.33-.9-2.19-.9-1.26,0-2.42.67-3.46,2-.85,1.06-3.28,4.31-7.24,9.67-5.1,6.88-8.03,10.79-8.72,11.63-.49.65-1.24,1.56-2.32,2.83-.02-.96-.43-1.76-1.19-2.35-.62-.56-1.53-.83-2.77-.83-1.87,0-4.03.63-6.63,1.93-2.51,1.28-4.99,3.05-7.38,5.28-2.55,2.39-4.61,4.76-6.13,7.03-1.56,2.36-2.36,4.5-2.36,6.37,0,1.68.67,3.08,1.97,4.14.83.77,1.9,1.16,3.17,1.16,1.83,0,3.83-.75,6.09-2.29,1.59-1.08,3.19-2.46,4.77-4.11-.19.75-.28,1.46-.28,2.12,0,1.44.44,2.62,1.32,3.5.77.78,1.76,1.17,2.95,1.17,2.34,0,5.13-1.34,8.52-4.08,1.37-1.1,2.72-2.32,4.05-3.66-.17.68-.26,1.34-.26,1.97,0,1.67.67,3.07,1.99,4.17,2.2,1.78,5.28,1.43,8.83-.88,1.38-.89,2.78-2,4.18-3.31-.21.67-.31,1.31-.31,1.91,0,.96.31,1.78.92,2.46.83.89,1.87,1.34,3.11,1.34,2.29,0,5.05-1.29,8.45-3.96.27-.21.53-.42.8-.64-.64.95-1.19,1.74-1.63,2.31-3.71,5.02-7.78,10.33-12.1,15.78l-3.71,4.83c-.53.82-.79,1.55-.79,2.24,0,.83.3,1.51.88,2.02.56.51,1.25.76,2.05.76,1.28,0,2.34-.63,3.13-1.83.19-.22.64-.88,2.34-4.01,5.41-9.88,9.07-16.07,10.87-18.39l6.1-7.36c3.68-3.88,7.53-7.45,11.43-10.6,3.81-3.08,6.61-4.64,8.33-4.64.37,0,1.23,0,1.23,1.77,0,1.87-1.42,4.76-4.22,8.58-1.98,2.7-4.11,5.08-6.34,7.08-2.18,1.95-3.85,2.94-4.97,2.94-.53,0-.7-.24-.8-.49-.14-.32-.12-.6.08-.9.24-.37.7-.76,1.36-1.14.74-.42,1.19-.68,1.36-.79.98-.63,1.48-1.4,1.48-2.31,0-.67-.25-1.24-.75-1.71-1.01-.91-2.43-.94-3.55.18-1.8,1.79-2.67,3.47-2.67,5.14,0,.9.29,1.78.86,2.61,1.14,1.99,3.27,3,6.32,3,2.04,0,4.24-.41,6.53-1.21,3.13-1.06,6.29-2.68,9.39-4.81,1.1-.75,2.14-1.54,3.11-2.38-.34,1.07-.51,2.08-.51,3.03,0,1.55.5,2.83,1.48,3.81.77.78,1.76,1.17,2.94,1.17,2.31,0,5.18-1.37,8.52-4.08.95-.76,1.89-1.58,2.81-2.45-.4.98-.59,1.88-.59,2.73,0,.96.31,1.79.91,2.44.72.85,1.72,1.28,2.97,1.28,2.28,0,5.05-1.31,8.48-4,1.13-.88,2.24-1.84,3.32-2.87-.35,1-.52,1.9-.52,2.68,0,1.29.43,2.32,1.26,3.04.83.76,1.95,1.15,3.33,1.15,1.92,0,4.2-.76,6.77-2.27,2.4-1.4,4.86-3.25,7.31-5.5.28.34.58.63.87.84.98.69,2.16,1.04,3.52,1.04,2.01,0,4.23-.7,6.57-2.08,1.08-.63,2.12-1.39,3.12-2.27-.3,1.08-.45,2.13-.45,3.14,0,2.68,1.13,4.78,3.37,6.23,2.4,1.56,5.06,1.41,7.89-.05,1.42-.74,3.23-1.83,5.57-3.34.45-.34.84-.61,1.21-.84.43-.27.81-.51,1.1-.71,2.37-1.47,4.64-2.61,6.76-3.41,2.13-.82,4.45-1.23,6.89-1.23,1.17,0,2.13-.37,2.84-1.1.69-.72,1.04-1.55,1.04-2.47,0-.86-.29-1.58-.86-2.15ZM110.63,63.63c-1.73,2.19-3.49,4.04-5.21,5.49-1.66,1.38-3.07,2.08-4.2,2.08-.55,0-1.05-.24-1.51-.71-.55-.59-.82-1.38-.82-2.41,0-1.72.83-3.72,2.46-5.94,1.67-2.29,3.68-4.28,5.98-5.9,2.25-1.61,4.24-2.43,5.91-2.43.73,0,1.37.2,1.88.59.25.21.37.52.37.95,0,.84-.37,1.84-1.07,2.92-1.2,1.57-2.48,3.37-3.79,5.36ZM137.47,68.97c-1.55,1.37-2.93,2.07-4.11,2.07-.54,0-.98-.2-1.34-.6-.56-.69-.83-1.47-.83-2.36,0-1.07.33-2.26.97-3.55.66-1.33,1.59-2.7,2.77-4.06,1.68-2.05,3.66-3.84,5.9-5.32,2.18-1.46,3.98-2.2,5.34-2.2.55,0,.94.13,1.27.45.34.26.51.7.51,1.33,0,.45-.14,1.09-.43,1.91l-3.6,5.92c-2.61,2.76-4.78,4.92-6.45,6.41Z"/>
+  <path class="cls-1" d="M226.66,44.35c0,1.24-.43,2.48-1.27,3.67-.57.84-1.27,1.5-2.1,1.96-.84.46-1.65.69-2.48.69-.65,0-1.31-.18-1.97-.53-.98-.72-1.44-1.75-1.44-3.11s.4-2.54,1.2-3.67c.54-.82,1.25-1.5,2.07-1.99,1.6-.93,3.18-1,4.51-.1.98.67,1.48,1.71,1.48,3.08Z"/></svg>
+    </div>
+    <span class="footer-copy">© 2026 Adaptive Properties · All rights reserved · Carolinas & Southeast</span>
+  </div>
+  <div class="footer-right">Historic Preservation · Adaptive Reuse · adaptive.properties</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  let open = false;
+  function toggleMenu() {
+    open = !open;
+    const links = document.querySelector('.nav-links');
+    links.style.cssText = open
+      ? `display:flex;flex-direction:column;position:fixed;top:76px;left:0;right:0;background:rgba(248,242,230,0.98);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(179,102,61,0.15);backdrop-filter:blur(16px);z-index:99;`
+      : 'display:none;';
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { open = false; document.querySelector('.nav-links').style.cssText = 'display:none;'; }));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.cssText = 'background:#4A5C3F;color:#F5EBD8;';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.cssText = ''; e.target.reset(); }, 3500);
+  }
+
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--brand)' : '';
+    });
+  });
+</script>
+</body>
+</html>
